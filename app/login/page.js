@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }) {
     <>
       <header className="topbar">
         <Link href="/" className="logo">
-          Follow<span>Sathi</span>
+          Convert<span>Loop</span>
         </Link>
         <nav>
           <Link href="/register">Create account</Link>
@@ -43,9 +43,9 @@ export default async function LoginPage({ searchParams }) {
               Log in
             </button>
           </form>
-          <p className="muted small" style={{ marginTop: "1rem" }}>
-            Demo account: demo@convertloop.app / Demo@1234
-          </p>
+          <div className="demo-box">
+            Demo account: <code>demo@convertloop.app</code> / <code>Demo@1234</code>
+          </div>
           <p className="small">
             New to ConvertLoop? <Link href="/register">Create a free account</Link>
           </p>

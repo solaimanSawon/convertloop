@@ -12,7 +12,7 @@ export default async function RegisterPage({ searchParams }) {
     <>
       <header className="topbar">
         <Link href="/" className="logo">
-          Lead<span>Sathi</span>
+          Convert<span>Loop</span>
         </Link>
         <nav>
           <Link href="/login">Log in</Link>

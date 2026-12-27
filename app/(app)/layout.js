@@ -12,7 +12,7 @@ export default async function AppLayout({ children }) {
     <div className="shell">
       <aside className="sidebar">
         <Link href="/dashboard" className="logo">
-          Lead<span>Sathi</span>
+          Convert<span>Loop</span>
         </Link>
 
         <div className="brand-switcher">

@@ -89,11 +89,10 @@ export default async function DashboardPage({ searchParams }) {
       <div className="page-head">
         <div>
           <h1>{brand.name}</h1>
-          <p className="muted" style={{ margin: 0 }}>
-            Chat: <Link href={`/chat/${brand.slug}`}>{chatLink(brand.slug)}</Link>
-            {" · "}
-            Booking: <Link href={`/book/${brand.slug}`}>{bookingLink(brand.slug)}</Link>
-          </p>
+          <div className="head-links">
+            <Link href={`/chat/${brand.slug}`}><strong>Chat</strong> {chatLink(brand.slug)}</Link>
+            <Link href={`/book/${brand.slug}`}><strong>Booking</strong> {bookingLink(brand.slug)}</Link>
+          </div>
         </div>
         <form action={runAutomationAction}>
           <button className="btn" type="submit">Run automation now</button>
@@ -139,7 +138,7 @@ export default async function DashboardPage({ searchParams }) {
 
       <div className="pipeline">
         {LEAD_STATUSES.map((s) => (
-          <div className="card" key={s}>
+          <div className={`card stage-${s}`} key={s}>
             <div className="count">{pipelineMap[s] || 0}</div>
             <div className="label">{s}</div>
           </div>
@@ -162,10 +161,13 @@ export default async function DashboardPage({ searchParams }) {
               ))}
             </ul>
           ) : (
-            <p className="muted" style={{ margin: 0 }}>
-              No leads yet. Share your chat link:{" "}
-              <Link href={`/chat/${brand.slug}`}>{chatLink(brand.slug)}</Link>
-            </p>
+            <div className="empty-state">
+              <div className="empty-title">No leads yet</div>
+              <p>
+                Share your chat link and new leads will land here automatically:{" "}
+                <Link href={`/chat/${brand.slug}`}>{chatLink(brand.slug)}</Link>
+              </p>
+            </div>
           )}
           <div className="actions-row">
             <Link href="/leads" className="btn secondary small-btn">Open leads</Link>
@@ -207,7 +209,10 @@ export default async function DashboardPage({ searchParams }) {
                 ))}
               </ul>
             ) : (
-              <p className="muted" style={{ margin: 0 }}>No upcoming appointments.</p>
+              <div className="empty-state">
+                <div className="empty-title">No upcoming appointments</div>
+                <p>When a visitor books from your booking page, it will show up here.</p>
+              </div>
             )}
           </div>
         </div>
@@ -227,7 +232,10 @@ export default async function DashboardPage({ searchParams }) {
             ))}
           </ul>
         ) : (
-          <p className="muted" style={{ margin: 0 }}>Nothing yet.</p>
+          <div className="empty-state">
+            <div className="empty-title">Nothing yet</div>
+            <p>Lead, booking and follow-up activity will appear here as it happens.</p>
+          </div>
         )}
       </div>
     </>
