@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import DemoBox from "./DemoBox";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Log in — ConvertLoop" };
@@ -43,9 +44,7 @@ export default async function LoginPage({ searchParams }) {
               Log in
             </button>
           </form>
-          <div className="demo-box">
-            Demo account: <code>demo@convertloop.app</code> / <code>Demo@1234</code>
-          </div>
+          <DemoBox />
           <p className="small">
             New to ConvertLoop? <Link href="/register">Create a free account</Link>
           </p>
