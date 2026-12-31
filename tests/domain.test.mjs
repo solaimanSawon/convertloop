@@ -11,6 +11,7 @@ import {
   isSlotAvailable,
   dhakaToday,
   addDays,
+  formatDateTime,
   slugify,
   whatsappLink,
   PLANS,
@@ -237,4 +238,11 @@ test("plan brand limits and default sequence shape", () => {
   assert.equal(PLANS.agency.brandLimit, Infinity);
   assert.deepEqual(DEFAULT_RULES.map((r) => r.offset_days), [0, 1, 3, 7]);
   assert.ok(DEFAULT_RULES.every((r) => r.body.includes("{{booking_link}}")));
+});
+
+test("formatDateTime shows the lead capture time in Asia/Dhaka", () => {
+  assert.equal(
+    formatDateTime("2026-12-31T06:34:00.000Z"),
+    "Thu, 31 Dec 2026, 12:34 pm",
+  );
 });

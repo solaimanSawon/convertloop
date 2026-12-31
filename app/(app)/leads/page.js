@@ -5,7 +5,7 @@ import {
   LEAD_STATUSES,
   BUDGET_OPTIONS,
   TIMELINE_OPTIONS,
-  formatDate,
+  formatDateTime,
   scoreLabel,
 } from "@/lib/domain";
 import { createLeadAction } from "@/app/actions";
@@ -35,7 +35,7 @@ export default async function LeadsPage({ searchParams }) {
 
   const leads = await query(
     `SELECT id, name, email, phone, service, budget, timeline, score, status, source,
-            (created_at AT TIME ZONE 'Asia/Dhaka')::date::text AS created_date
+            created_at::text AS created_at
      FROM leads
      WHERE brand_id=$1
        AND ($2 = '' OR name ILIKE '%' || $2 || '%' OR email ILIKE '%' || $2 || '%'
@@ -122,7 +122,7 @@ export default async function LeadsPage({ searchParams }) {
                   </td>
                   <td><span className={`badge ${l.status}`}>{l.status}</span></td>
                   <td>
-                    {formatDate(l.created_date)}
+                    {formatDateTime(l.created_at)}
                     <div className="muted small">via {l.source}</div>
                   </td>
                 </tr>

@@ -5,6 +5,7 @@ import { query } from "@/lib/db";
 import {
   LEAD_STATUSES,
   formatDate,
+  formatDateTime,
   formatTime,
   scoreLabel,
   whatsappLink,
@@ -33,7 +34,7 @@ export default async function LeadDetailPage({ params, searchParams }) {
   const sp = await searchParams;
 
   const [lead] = await query(
-    `SELECT l.*, (l.created_at AT TIME ZONE 'Asia/Dhaka')::date::text AS created_date,
+    `SELECT l.*, l.created_at::text AS created_at_text,
             b.name AS brand_name
      FROM leads l JOIN brands b ON b.id = l.brand_id
      WHERE l.id=$1 AND b.user_id=$2`,
@@ -81,7 +82,7 @@ export default async function LeadDetailPage({ params, searchParams }) {
           </h1>
           <p className="muted" style={{ margin: 0 }}>
             {lead.brand_name} · {lead.service || "general enquiry"} · captured{" "}
-            {formatDate(lead.created_date)} via {lead.source} ·{" "}
+            {formatDateTime(lead.created_at_text)} via {lead.source} ·{" "}
             <Link href="/leads">← All leads</Link>
           </p>
         </div>

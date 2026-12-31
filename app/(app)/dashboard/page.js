@@ -6,6 +6,7 @@ import {
   dhakaToday,
   addDays,
   formatDate,
+  formatDateTime,
   formatTime,
   scoreLabel,
 } from "@/lib/domain";
@@ -63,7 +64,7 @@ export default async function DashboardPage({ searchParams }) {
       ),
       query(
         `SELECT id, name, service, score, status, source,
-                (created_at AT TIME ZONE 'Asia/Dhaka')::date::text AS created_date
+                created_at::text AS created_at
          FROM leads WHERE brand_id=$1 ORDER BY created_at DESC LIMIT 8`,
         [brand.id],
       ),
@@ -156,7 +157,7 @@ export default async function DashboardPage({ searchParams }) {
                   {" — "}{l.service || "general enquiry"}{" "}
                   <span className={`badge ${scoreLabel(l.score)}`}>score {l.score}</span>{" "}
                   <span className={`badge ${l.status}`}>{l.status}</span>
-                  <span className="when">{formatDate(l.created_date)} · via {l.source}</span>
+                  <span className="when">{formatDateTime(l.created_at)} · via {l.source}</span>
                 </li>
               ))}
             </ul>
